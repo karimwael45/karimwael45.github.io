@@ -34,6 +34,7 @@
 
   const race = document.querySelector('#race .pin');
   const track = race.querySelector('.trk');
+  const teaching = document.querySelector('#teach');
   const rythmifySection = document.querySelector('#ryth');
   const rythmify = rythmifySection.querySelector('.pin');
   const credits = document.querySelector('#cr');
@@ -162,7 +163,8 @@
 
   function updateScene(point) {
     let scene = '';
-    if (covers(rythmifySection, point) || covers(credits, point)) scene = 'rythmify';
+    if (covers(teaching, point)) scene = 'teaching';
+    else if (covers(rythmifySection, point) || covers(credits, point)) scene = 'rythmify';
     else if (covers(experience, point)) scene = 'experience';
 
     if (scene === (root.dataset.scene ?? '')) return;
